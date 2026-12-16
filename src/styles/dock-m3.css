@@ -29,7 +29,7 @@
       [aria-current]:not([aria-current="false"], [aria-current=""])
     ) {
       /* Transparent border is for forced colors mode */
-      @apply md:bg-(--color-active) border border-transparent;
+      @apply md:bg-(--color-active) md:border border-transparent;
 
       .dock-icon {
         /* Transparent border is for forced colors mode */
