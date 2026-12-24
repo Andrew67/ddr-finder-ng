@@ -12,7 +12,11 @@ import "@mapbox/mapbox-gl-geocoder/dist/mapbox-gl-geocoder.css";
 import "./MapView.css";
 
 import { $router } from "@/stores/router";
-import { $arcadesFilter, $arcadesUrl } from "@/stores/explore/arcades";
+import {
+  $arcadesFilter,
+  $arcadesUrl,
+  $attributionText,
+} from "@/stores/explore/arcades";
 import { $mapLocation, setLocationFromMap } from "@/stores/explore/mapLocation";
 import { $selectedArcade } from "@/stores/explore/selectedArcade";
 import type { ArcadeLocation } from "@/api-types/all";
@@ -36,6 +40,7 @@ export const MapView: FunctionComponent = () => {
   const mapLocation = useStore($mapLocation);
   const arcadesUrl = useStore($arcadesUrl);
   const arcadesFilter = useStore($arcadesFilter);
+  const attributionText = useStore($attributionText);
 
   const mapRef = useRef<mapboxgl.Map>(null);
   const mapContainerRef = useRef<HTMLDivElement>(null);
@@ -160,11 +165,14 @@ export const MapView: FunctionComponent = () => {
       if (!source) {
         map.addSource("locations", {
           type: "geojson",
-          // TODO: Get from store
-          attribution: "",
+          attribution: attributionText,
           data: arcadesUrl,
         });
       } else {
+        source.attribution = attributionText;
+        // Credit: https://gis.stackexchange.com/a/408008
+        // @ts-expect-error Internal function of `AttributionControl`
+        map._controls[0]?._updateAttributions?.();
         source.setData(arcadesUrl);
       }
 

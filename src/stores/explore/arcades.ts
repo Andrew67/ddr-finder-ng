@@ -2,8 +2,8 @@
 import { computed, type ReadableAtom } from "nanostores";
 import type { FilterSpecification } from "mapbox-gl";
 
-import { $activeSourceId } from "../sources.ts";
-import { $gameFilter } from "../gameFilter.ts";
+import { $activeSource, $activeSourceId } from "../sources";
+import { $gameFilter } from "../gameFilter";
 
 const $filter: ReadableAtom<FilterSpecification | undefined> = computed(
   $gameFilter,
@@ -31,3 +31,9 @@ export const $arcadesUrl = computed(
     activeSourceId &&
     `https://ddrfinder-api.andrew67.com/v4/all/${encodeURIComponent(activeSourceId)}.geojson`,
 );
+
+export const $attributionText = computed($activeSource, (activeSource) => {
+  // Mapbox already credits OpenStreetMap
+  if (!activeSource || activeSource.name === "OpenStreetMap") return "";
+  return `© ${activeSource.name}`;
+});
